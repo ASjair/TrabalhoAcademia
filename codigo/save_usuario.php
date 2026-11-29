@@ -30,5 +30,5 @@ mysqli_stmt_execute($comando);
 $resultado = mysqli_stmt_get_result($comando);
 
 
-header("Location: index.php");
+header("Location: fazer_login.php");
 ?>

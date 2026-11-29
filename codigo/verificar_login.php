@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once "conexao.php";
 
 $email = $_POST['email'];
@@ -21,14 +22,13 @@ if ($quantidade == 1) {
         $nome = $linha['nome'];
         $email = $linha['email'];
         $idusuario = $linha['idusuario'];
-        // $foto = $linha['foto'];
+        $foto = $linha['foto'];
 
-        session_start();
         $_SESSION['email'] = $email;
         $_SESSION['nome'] = $nome;
         $_SESSION['idusuario'] = $idusuario;
 
-        header("Location: index.php");
+        header("Location: principal.php");
     } else {
         header("Location: index.php?erro=login&email=$email");
     }
