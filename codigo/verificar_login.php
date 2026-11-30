@@ -30,9 +30,9 @@ if ($quantidade == 1) {
 
         header("Location: principal.php");
     } else {
-        header("Location: index.php?erro=login&email=$email");
+        header("Location: fazer_login.php?erro=login&email=$email");
     }
 } else {
-    header("Location: index.php?erro=login&email=$email");
+    header("Location: fazer_login.php?erro=login&email=$email");
 }
 ?>
