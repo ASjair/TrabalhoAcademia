@@ -49,6 +49,26 @@ while ($linha = mysqli_fetch_array($resultados)) {
 mysqli_stmt_close($comando);
 ?>
 
+        Selecione seu Esporte:<br>
+
+        <?php
+        $sql = "SELECT idesporte, nome FROM esporte";
+        $comando = mysqli_prepare($conexao, $sql);
+        mysqli_stmt_execute($comando);
+        $resultados = mysqli_stmt_get_result($comando);
+
+        while ($linha = mysqli_fetch_array($resultados)) {
+            $idesporte = $linha['idesporte'];
+            $nome = $linha['nome'];
+
+            echo "<label>";
+            echo "<input type='checkbox' name='idesporte[]' value='$idesporte'> $nome";
+            echo "</label><br>";
+        }
+
+        mysqli_stmt_close($comando);
+        ?>
+
             <input type="submit"    value="Salvar/Cadastrar">         
         </form>            
 </body>
