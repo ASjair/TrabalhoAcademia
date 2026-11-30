@@ -49,6 +49,6 @@
         ?>
 
     </table>
-    <a href="index.php">inicio</a>
+    <a href="principal.php">Voltar</a>
 </body>
 </html>

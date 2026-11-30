@@ -1,4 +1,3 @@
-```php
 <?php
 require_once "conexao.php";
 
@@ -60,4 +59,3 @@ mysqli_close($conexao);
 header("Location: fazer_login.php");
 exit;
 ?>
-```

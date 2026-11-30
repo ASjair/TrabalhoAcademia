@@ -8,7 +8,6 @@
 <body>
     
 <a href="fazer_login.php"> Fazer Login</a><br>
-<a href="sair.php">Sair</a>
 
 </body>
 </html>
