@@ -3,7 +3,7 @@
 require_once "conexao.php";
 
 $idplano = $_POST['idplano'];
-$idesportes = $_POST['idesporte'];
+$esportes = $_POST['idesporte'];
 $nome = $_POST['nome'];
 $email = $_POST['email'];
 $senha = $_POST['senha'];

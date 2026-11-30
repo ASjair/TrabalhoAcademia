@@ -137,6 +137,18 @@ CREATE TABLE IF NOT EXISTS `banco_academia`.`plano_esporte` (
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
+CREATE TABLE IF NOT EXISTS `banco_academia`.`usuario_esporte` (
+    idusuario INT NOT NULL,
+    idesporte INT NOT NULL,
+
+    PRIMARY KEY (idusuario, idesporte),
+
+    FOREIGN KEY (idusuario)
+    REFERENCES usuario(idusuario),
+
+    FOREIGN KEY (idesporte)
+    REFERENCES esporte(idesporte)
+);
 
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
