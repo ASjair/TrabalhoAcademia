@@ -41,7 +41,7 @@
 
     </table>
 
-    <a href="principal.php">Início</a>
+    <a href="principal.php">Voltar</a>
 
 </body>
 </html>

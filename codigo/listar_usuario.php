@@ -43,6 +43,8 @@
             echo "<td><img src='fotos_user/$foto' width='50'></td>";
             echo "<td>$nomeplano</td>";
             echo "</tr>";
+           echo "<td><a href='excluir_usuario.php?id=$idusuario'>Excluir</a></td>";
+echo "</tr>";
         }
 
 
