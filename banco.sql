@@ -64,8 +64,11 @@ INSERT INTO usuario (idplano, nome, email, senha, foto, telefone) VALUES
 (1, 'João Pedro', 'joao@gmail.com', '123456', 'joao.jpg', '62999991111'),
 (2, 'Maria Eduarda', 'maria@gmail.com', '123456', 'maria.jpg', '62999992222'),
 (1, 'Gabriel Souza', 'gabriel@gmail.com', '123456', 'gabriel.jpg', '62999993333'),
-(3, 'Ana Clara', 'ana@gmail.com', '123456', 'ana.jpg', '62999994444');
-
+(3, 'Ana Clara', 'ana@gmail.com', '123456', 'ana.jpg', '62999994444'),
+(2, 'Lucas Oliveira', 'lucas@gmail.com', '123456', 'lucas.jpg', '62999995555'),
+(3, 'Beatriz Santos', 'beatriz@gmail.com', '123456', 'beatriz.jpg', '62999996666'),
+(1, 'Rafael Costa', 'rafael@gmail.com', '123456', 'rafael.jpg', '62999997777'),
+(2, 'Isabela Martins', 'isabela@gmail.com', '123456', 'isabela.jpg', '62999998888');
 
 -- -----------------------------------------------------
 -- Table `banco_academia`.`instrutor`

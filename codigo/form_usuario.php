@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
@@ -10,70 +10,94 @@
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
 </head>
 
-<body>
+<body class="bg-light">
 
-        <form action="save_usuario.php" method="POST" enctype="multipart/form-data">
+    <div class="container my-5">
+        
+        <form action="save_usuario.php" method="POST" enctype="multipart/form-data" 
+              class="mx-auto p-4 bg-white border rounded-3 shadow-sm" 
+              style="max-width: 500px;">
 
-            Seu Nome:<br>
-            <input  type="text"     name="nome"><br><br>
+            <h3 class="text-center mb-4">Cadastro de Usuário</h3>
 
-            Seu Email:<br>
-            <input  type="text"  name="email"><br><br>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Seu Nome:</label>
+                <input type="text" class="form-control" name="nome" required>
+            </div>
 
-            Sua Senha:<br>
-            <input  type="int"  name="senha"><br><br>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Seu Email:</label>
+                <input type="email" class="form-control" name="email" required>
+            </div>
 
-            Seu Telefone:<br>
-            <input  type="text"  name="telefone"><br><br>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Sua Senha:</label>
+                <input type="password" class="form-control" name="senha" required>
+            </div>
 
-            Sua Foto:<br>
-            <input  type="file"  name="foto"><br><br>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Seu Telefone:</label>
+                <input type="tel" class="form-control" name="telefone">
+            </div>
 
-            Seu Plano:<br>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Sua Foto:</label>
+                <input type="file" class="form-control" name="foto">
+            </div>
 
-<?php
-require_once "conexao.php";
+            <div class="mb-3">
+                <label class="form-label fw-bold d-block">Seu Plano:</label>
+                <?php
+                require_once "conexao.php";
 
-$sql = "SELECT idplano, nome, valor FROM plano";
-$comando = mysqli_prepare($conexao, $sql);
-mysqli_stmt_execute($comando);
-$resultados = mysqli_stmt_get_result($comando);
+                $sql = "SELECT idplano, nome, valor FROM plano";
+                $comando = mysqli_prepare($conexao, $sql);
+                mysqli_stmt_execute($comando);
+                $resultados = mysqli_stmt_get_result($comando);
 
-while ($linha = mysqli_fetch_array($resultados)) {
-    $idplano = $linha['idplano'];
-    $nome = $linha['nome'];
-    $valor = number_format($linha['valor'], 2, ',', '.');
+                while ($linha = mysqli_fetch_array($resultados)) {
+                    $idplano = $linha['idplano'];
+                    $nome = $linha['nome'];
+                    $valor = number_format($linha['valor'], 2, ',', '.');
 
-    echo "<label>";
-    echo "<input type='checkbox' name='idplano' value='$idplano'> $nome - R$ $valor";
-    echo "</label><br>";
-}
+                    echo "<div class='form-check'>";
+                    echo "<label class='form-check-label'>";
+                    echo "<input class='form-check-input' type='checkbox' name='idplano' value='$idplano'> $nome - R$ $valor";
+                    echo "</label>";
+                    echo "</div>";
+                }
 
-mysqli_stmt_close($comando);
-?>
+                mysqli_stmt_close($comando);
+                ?>
+            </div>
 
-        Selecione seu Esporte:<br>
+            <div class="mb-4">
+                <label class="form-label fw-bold d-block">Selecione seu Esporte:</label>
+                <?php
+                $sql = "SELECT idesporte, nome FROM esporte";
+                $comando = mysqli_prepare($conexao, $sql);
+                mysqli_stmt_execute($comando);
+                $resultados = mysqli_stmt_get_result($comando);
 
-        <?php
-        $sql = "SELECT idesporte, nome FROM esporte";
-        $comando = mysqli_prepare($conexao, $sql);
-        mysqli_stmt_execute($comando);
-        $resultados = mysqli_stmt_get_result($comando);
+                while ($linha = mysqli_fetch_array($resultados)) {
+                    $idesporte = $linha['idesporte'];
+                    $nome = $linha['nome'];
 
-        while ($linha = mysqli_fetch_array($resultados)) {
-            $idesporte = $linha['idesporte'];
-            $nome = $linha['nome'];
+                    echo "<div class='form-check'>";
+                    echo "<label class='form-check-label'>";
+                    echo "<input class='form-check-input' type='checkbox' name='idesporte[]' value='$idesporte'> $nome";
+                    echo "</label>";
+                    echo "</div>";
+                }
 
-            echo "<label>";
-            echo "<input type='checkbox' name='idesporte[]' value='$idesporte'> $nome";
-            echo "</label><br>";
-        }
+                mysqli_stmt_close($comando);
+                ?>
+            </div>
 
-        mysqli_stmt_close($comando);
-        ?>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Salvar/Cadastrar</button>
+            
+        </form>
+    </div>
 
-            <input type="submit"    value="Salvar/Cadastrar">         
-        </form>            
 </body>
-
 </html>
